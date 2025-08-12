@@ -1,0 +1,135 @@
+﻿@model BookingDotCom.Models.Reservations.Booking
+@{
+	ViewBag.Title = "Index";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	TempData.Keep("name");
+	TempData.Keep("surname");
+	TempData.Keep("email");
+	TempData.Keep("type");
+	TempData.Keep("total");
+	TempData.Keep("tax");
+	TempData.Keep("totalcost");
+	TempData.Keep("deposit");
+	TempData.Keep("check_InDate");
+	TempData.Keep("check_OutDate");
+	TempData.Keep("days");
+	TempData.Keep("status");
+	TempData.Keep("PaymentStatus");
+	TempData.Keep("CheckIntatus");
+}
+
+
+<style>
+
+	.container {
+		width: stretch;
+		margin: auto;
+		padding: 20px;
+		background-color: #FFF;
+		box-shadow: 0px 0px 10px #888888;
+	}
+
+	h1 {
+		font-size: 30px;
+		color: #333;
+		margin-bottom: 10px;
+		text-align: center;
+	}
+
+	table {
+		border-collapse: collapse;
+		width: 100%;
+		margin-bottom: 20px;
+	}
+
+	th, td {
+		padding: 3%;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+		font-size: large
+	}
+
+	th {
+		background-color: #4CAF50;
+		color: #FFF;
+	}
+
+	.image {
+		width: 100px;
+		height: 100px;
+		object-fit: cover;
+		border-radius: 50%;
+		margin-right: 10px;
+	}
+
+	.status {
+		text-align: center;
+		padding: 5px;
+		color: #FFF;
+		border-radius: 5px;
+		font-size: 14px;
+		font-weight: bold;
+	}
+
+	.confirmed {
+		background-color: #4CAF50;
+	}
+
+	.pending {
+		background-color: #FFA500;
+	}
+
+	.cancelled {
+		background-color: #FF0000;
+	}
+
+	.button {
+		background-color: #4CAF50;
+		border: none;
+		color: #FFF;
+		padding: 10px 20px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 16px;
+		margin-top: 20px;
+		cursor: pointer;
+	}
+
+		.button:hover {
+			background-color: #3e8e41;
+		}
+</style>
+<table class="table">
+	<caption style="text-align:center"><h2>Reservation Details</h2></caption>
+	<tr>
+		<th>
+			Guest details
+		</th>
+
+		<th>
+			Reservation Costs
+		</th>
+		<th>
+			Dates
+		</th>
+	</tr>
+	<tr>
+		<td>
+			<div>@TempData["name"] @TempData["surname"]</div>
+			<div>@TempData["email"]</div>
+		</td>
+		<td>
+			<div><b>Price :</b> R @TempData["total"].00 / Day</div>
+			<div><b>Subtotal :</b> R @TempData["total"].00</div>
+			<div><b>VAT :</b> R @TempData["tax"]</div>
+			<div><b>Deposit :</b> R @TempData["deposit"]</div>
+			<div><b>Total :</b> R @TempData["totalcost"]</div>
+		</td>
+		<td>
+			<div><b>Check-In :</b>	@TempData["check_InDate"]</div>
+			<div><b>Check-Out :</b>	@TempData["check_OutDate"]</div>
+			<div><b>Days Reserved :</b>	@TempData["days"]</div>
+		</td>
+	</tr>
+</table>

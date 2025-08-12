@@ -1,0 +1,116 @@
+﻿@model IEnumerable<BookingDotCom.Models.MyBill.Bill>
+
+@{
+	ViewBag.Title = "Bill";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var message = TempData["Success123"] ?? string.Empty;
+}
+
+<script>
+    var msg = '@message';
+    if (msg)
+        alert(msg);
+</script>
+<style>
+
+	.invoice-head td {
+		padding: 0 8px;
+	}
+
+	.container {
+		padding-top: 30px;
+	}
+
+	.invoice-body {
+		background-color: transparent;
+	}
+
+	.invoice-thank {
+		margin-top: 60px;
+		padding: 5px;
+	}
+
+	address {
+		margin-top: 15px;
+		padding: 3%;
+		font-size: 20px;
+	}
+
+	tr th,tr td{
+		padding:3%;
+		font-size:20px;
+		color:black;
+	}
+
+</style>
+
+	@foreach (var item in Model)
+	{
+
+		<div class="container">
+			<div class="row">
+				<div class="span4" >
+					<div style=" background-color: #1a1919; align-items:center;display:flex;justify-content:space-evenly;">
+						<address style="float:left;color:white">
+							320, Pixley Kaseme st.<br>
+							Durban, 4000 (South Africa) <br />
+							(031) 123 4321
+							<br />
+							@DateTime.Now.ToLongDateString()
+						</address>
+						<table class="invoice-head" style="float:right">
+							<tbody>
+								<tr>
+									<td class="pull-right"><strong>Name</strong></td>
+									<td>@Html.DisplayFor(modelItem => item.Name)</td>
+								</tr>
+								<tr>
+									<td class="pull-right"><strong>Surname</strong></td>
+									<td>@Html.DisplayFor(modelItem => item.Surname)</td>
+								</tr>
+								<tr>
+									<td class="pull-right"><strong>Email</strong></td>
+									<td>@Html.DisplayFor(modelItem => item.Email)</td>
+								</tr>
+								<tr>
+									<td class="pull-right"><strong>Customer #</strong></td>
+									<td>@Html.DisplayFor(modelItem => item.RegNo)</td>
+								</tr>
+								<tr>
+									<td class="pull-right"><strong>Invoice #</strong></td>
+									<td>	@Html.DisplayFor(modelItem => item.BillCode)</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<hr />
+			<div class="row">
+				<div class="span8 well invoice-body" style=" background-color: #1a1919; height: auto">
+					<center><h2>Reservation Bill Invoice</h2></center>
+					<h5 style="color:green; text-align:center; font-size:24px">@Html.DisplayFor(modelItem => item.Status)</h5>
+					<table class="table table-bordered">
+						<tbody>
+							<tr>
+								<td>Deposit fee</td>
+								<td></td>
+								<td>R @Html.DisplayFor(modelItem => item.bookingtotal)</td>
+							</tr>
+							<tr><td colspan="4"></td></tr>
+							<tr>
+								<td><strong></strong></td>
+								<td><strong>Total</strong></td>
+								<td><strong>R @Html.DisplayFor(modelItem => item.TotalAmount)</strong></td>
+							</tr>
+						</tbody>
+					</table>
+					@if (!(item.TotalAmount <= 0))
+					{
+							<a class="btn btn-success" href="@Url.Action("OnceOff", "PaymentBook",new { TotalPrice = item.TotalAmount })"><i class="fa fa-money-bill"></i> Pay Now</a>
+					}
+				</div>
+			</div>
+		</div>
+	}
+

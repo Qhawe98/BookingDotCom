@@ -1,0 +1,178 @@
+﻿@model IEnumerable<BookingDotCom.Models.Reservations.Booking>
+
+@{
+	ViewBag.Title = "AdminIndex";
+	var reservationList = Model.ToList(); // convert the model to a list
+}
+<style>
+
+	.container {
+		width: stretch;
+		margin: auto;
+		padding: 20px;
+		background-color: #FFF;
+		box-shadow: 0px 0px 10px #888888;
+	}
+
+	h1 {
+		font-size: 30px;
+		color: #333;
+		margin-bottom: 10px;
+		text-align: center;
+	}
+
+	table {
+		border-collapse: collapse;
+		width: 100%;
+		margin-bottom: 20px;
+	}
+
+	th, td {
+		padding: 3%;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+		font-size: large
+	}
+
+	th {
+		background-color: #4CAF50;
+		color: #FFF;
+	}
+
+	.image {
+		width: 100px;
+		height: 100px;
+		object-fit: cover;
+		border-radius: 50%;
+		margin-right: 10px;
+	}
+
+	.status {
+		text-align: center;
+		padding: 5px;
+		color: #FFF;
+		border-radius: 5px;
+		font-size: 14px;
+		font-weight: bold;
+	}
+
+	.confirmed {
+		background-color: #4CAF50;
+	}
+
+	.pending {
+		background-color: #FFA500;
+	}
+
+	.cancelled {
+		background-color: #FF0000;
+	}
+
+	.button {
+		background-color: #4CAF50;
+		border: none;
+		color: #FFF;
+		padding: 10px 20px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 16px;
+		margin-top: 20px;
+		cursor: pointer;
+	}
+
+		.button:hover {
+			background-color: #3e8e41;
+		}
+</style>
+
+<div style="background-color:white	;padding:20px">
+	<!-- Add the dropdown list -->
+	<label for="status">Filter by status:</label>
+	<select id="status" class="form-control" style="background-color:gray; color:white">
+		<option value="all">All</option>
+		<option value="checkedIn">Checked In</option>
+		<option value="checkedOut">Checked Out</option>
+	</select>
+	<hr />
+	<!-- Display the counts -->
+	<div id="counts" style="font-size:18px;text-align:center">
+		<span id="checkedInCount"></span> checked in,
+		<span id="checkedOutCount"></span> checked out,
+		<span id="notCheckedInCount"></span> not checked in
+	</div>
+</div>
+
+<hr />
+<!-- Display the table of reservations -->
+<table id="reservations">
+	<thead>
+		<tr>
+			<th>Ref No</th>
+			<th>Name</th>
+			<th>Surname</th>
+			<th>RoomType</th>
+			<th>Room Cost</th>
+			<th>Days</th>
+			<th>Total Cost</th>
+			<th>Status</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in reservationList)
+		{
+			<tr class="reservationRow @if (item.CheckedIn && !item.CheckedOut) { <text>checkedIn</text> } else if (item.CheckedIn && item.CheckedOut) { <text>checkedOut</text> } else { <text>notCheckedIn</text> }">
+				<td>@item.RefNo</td>
+				<td>@item.name</td>
+				<td>@item.surname</td>
+				<td>@item.type</td>
+				<td>@item.Price.ToString("R0.00")</td>
+				<td>@item.days Day(s)</td>
+				<td>@item.totalcost.ToString("R0.00")</td>
+				<td>
+					@if (item.CheckedIn && !item.CheckedOut)
+					{<p class="label-warning">Checked In</p> }
+				else if (item.CheckedIn && item.CheckedOut)
+				{ <p class="label-warning">Checked Out</p> }
+			else
+			{ <p class="label-warning">Not Checked In</p>}
+				</td>
+				
+			</tr>
+		}
+	</tbody>
+</table>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!-- Add JavaScript or jQuery to handle the filtering and counting -->
+<script>
+	$(document).ready(function () {
+		updateCounts();
+
+		$('#status').on('change', function () {
+			var selectedStatus = $(this).val();
+			if (selectedStatus == 'all') {
+				$('.reservationRow').show(); // show all rows
+			} else {
+				$('.reservationRow').hide(); // hide all rows
+				$('.' + selectedStatus).show(); // show rows with the selected status
+			}
+
+			updateCounts(); // update the counts
+		});
+
+		function updateCounts() {
+			var checkedInCount = $('.checkedIn').length;
+			var checkedOutCount = $('.checkedOut').length;
+			var notCheckedInCount = $('.notCheckedIn').length;
+			$('#checkedInCount').text(checkedInCount);
+			$('#checkedOutCount').text(checkedOutCount);
+			$('#notCheckedInCount').text(notCheckedInCount);
+		}
+	});
+</script>
+
+
+
+
+
+

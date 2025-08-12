@@ -1,0 +1,165 @@
+﻿@model IEnumerable<BookingDotCom.Models.HotelDetails.RoomType>
+
+@{
+	ViewBag.Title = "Index";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+	.room-card {
+		border-radius: 5px;
+		padding: 20px;
+		text-align: center;
+		box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+		max-width: 300px;
+		background-color: #fff;
+		transition: all 0.3s ease-in-out;
+	}
+
+		.room-card:hover {
+			background-color: #007bff;
+			color: #fff;
+			transform: translateY(-5px);
+		}
+
+		.room-card img {
+			width: 100%;
+			border-radius: 5px;
+			margin-bottom: 10px;
+		}
+
+		.room-card h3 {
+			margin-top: 0;
+			color: #333;
+		}
+
+		.room-card .price {
+			font-weight: bold;
+			font-size: 20px;
+			margin-bottom: 10px;
+			color: #333;
+		}
+
+		.room-card .description {
+			margin-bottom: 10px;
+			color: #333;
+		}
+
+		.room-card .book-now-button {
+			background-color: transparent;
+			color: #007bff;
+			border: 2px solid #007bff;
+			padding: 10px 20px;
+			border-radius: 5px;
+			cursor: pointer;
+			font-size: 16px;
+			transition: all 0.3s ease-in-out;
+		}
+
+			.room-card .book-now-button:hover {
+				background-color: #007bff;
+				color: #fff;
+				border-color: #007bff;
+			}
+
+</style>
+
+@if (Model.Count() == 0)
+{
+		<div class="container">
+			<h2 style="text-align:center">Room Types </h2>
+			<h4><a href="~/RoomTypes/Create/@ViewBag.Id" class="btn btn-success">Add new RoomTypes &nbsp;<i class="fa fa-plus"></i></a></h4>
+
+			<fieldset class="border border-gary p-4 mb-5">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="alert alert-warning">
+							<b>Note :</b> No room types available at the moment.
+						</div>
+					</div>
+				</div>
+			</fieldset>
+		</div>
+}
+
+else
+{
+	if (User.IsInRole("Assistant"))
+	{
+		<div class="form-horizontal">
+			<h2 style="text-align:center">Room Types</h2>
+				<h4><a href="~/RoomTypes/Create/@ViewBag.Id" class="btn btn-success">Add new RoomTypes &nbsp;<i class="fa fa-plus"></i></a></h4>
+			<table class="table">
+				<tr>
+					<th>
+						@Html.DisplayNameFor(model => model.Picture)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.peopleNo)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.type)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.Price)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.typeFloor)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.Description)
+					</th>
+					<th></th>
+				</tr>
+
+				@foreach (var item in Model)
+				{
+					<tr>
+						<td>
+							<a><img src="data:image/png;base64,@Convert.ToBase64String(item.Picture, 0, item.Picture.Length)" style="width: 40px; height: 40px" alt="" /></a>
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.type)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.peopleNo)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.Price)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.typeFloor)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.Description)
+						</td>
+						<td>
+							@Html.ActionLink("Edit", "Edit", new { id = item.typeID }) |
+							@Html.ActionLink("Details", "Details", new { id = item.typeID }) |
+							@Html.ActionLink("Delete", "Delete", new { id = item.typeID })
+						</td>
+					</tr>
+				}
+
+			</table>
+		</div>
+	}
+
+	if (!User.IsInRole("Assistant"))
+	{
+		<h2 style="text-align:center">Room Types</h2>
+		<div style="display:flex; justify-content:space-between">
+			@foreach (var item in Model)
+			{
+				<div class="room-card">
+					<a><img src="data:image/png;base64,@Convert.ToBase64String(item.Picture, 0, item.Picture.Length)" alt="Room Image" /></a>
+					<h3>@Html.DisplayFor(modelItem => item.type)</h3>
+					<p class="price">R @Html.DisplayFor(modelItem => item.Price).00</p>
+					<p class="description">@Html.DisplayFor(modelItem => item.Description)</p>
+					<a class="book-now-button" style="align-content:center" href="~/Bookings/Create?id=@item.typeID">Book Now</a>
+				</div>
+			}
+		</div>
+	}
+}
+

@@ -1,0 +1,128 @@
+﻿@model BookingDotCom.Models.Reservations.Booking
+@{
+	ViewBag.Title = "ConfirmCheckin";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	TempData.Keep("UserName");
+	TempData.Keep("BookingID");
+	TempData.Keep("CheckInDate");
+	TempData.Keep("CheckOutDate");
+	TempData.Keep("name");
+	TempData.Keep("surname");
+	TempData.Keep("email");
+	TempData.Keep("days");
+	TempData.Keep("totalcost");
+	TempData.Keep("type");
+	TempData.Keep("Room");
+	TempData.Keep("RoomFloor");
+}
+<style>
+	.card {
+		background-color: #fff;
+		border: 1px solid #ddd;
+		border-radius: 4px;
+		box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+		padding: 20px;
+		margin-top: 50px;
+	}
+
+	h2 {
+		font-size: 36px;
+		font-weight: bold;
+		text-align: center;
+		margin-bottom: 30px;
+	}
+
+	hr {
+		border: none;
+		border-top: 1px solid #ddd;
+		margin: 30px 0;
+	}
+
+	.rows {
+		margin: 20px 0;
+	}
+
+		.rows h4 {
+			font-size: 24px;
+			font-weight: bold;
+			margin-bottom: 10px;
+		}
+
+		.rows i {
+			margin-right: 10px;
+		}
+
+	.btn {
+		background-color: #4CAF50;
+		border: none;
+		color: white;
+		padding: 10px 20px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 16px;
+		border-radius: 4px;
+		cursor: pointer;
+	}
+
+		.btn:hover {
+			background-color: #45a049;
+		}
+</style>
+
+<h2>Check-in Now</h2>
+
+@using (Html.BeginForm())
+{
+	<div class="card">
+		<hr />
+		<h4>@Html.ValidationSummary(true, "", new { @class = "text-danger" })</h4>
+		<hr />
+
+		<div class="row">
+			<div class="col-md-4">
+				<div class="rows">
+					<h4><b>Guest Details:</b></h4>
+					<p><i class="fa fa-id-card"></i> @TempData["name"]</p>
+					<p><i class="fa fa-id-card"></i> @TempData["surname"]</p>
+					<p><i class="fa fa-envelope"></i> @TempData["email"]</p>
+				</div>
+			</div>
+
+			<div class="col-md-4">
+				<div class="rows">
+					<h4><b>Reservation:</b></h4>
+					<p><b>Room Type:</b> @TempData["type"]</p>
+					<p><b>Reserved for:</b> @TempData["days"] Days</p>
+					<p><b>Total cost:</b> R @TempData["totalcost"]</p>
+				</div>
+			</div>
+
+			<div class="col-md-4">
+				<div class="rows">
+					<h4><b>Room Allocated to:</b></h4>
+					<p><b>Room:</b> @TempData["Room"]</p>
+					<p><b>Room Floor:</b> @TempData["RoomFloor"]</p>
+				</div>
+			</div>
+
+			<div class="col-md-12">
+				<div class="rows">
+					<label>
+						<input type="checkbox" name="regulations" id="isActive" value="true">
+						<span>Accept hotel Ts & Cs</span>
+					</label>
+				</div>
+			</div>
+
+			<div class="col-md-12">
+				<div class="rows">
+					<input type="hidden" name="regulations" value="false">
+					<input type="submit" value="Confirm and Proceed" class="btn btn-success" />
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+

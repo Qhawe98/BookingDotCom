@@ -1,0 +1,160 @@
+﻿@model BookingDotCom.Models.Reservations.Booking
+@{
+	ViewBag.Title = "ExtendStay";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	string inputDate = ViewBag.Date;
+	string formattedDate = inputDate.Remove(11, 8);
+	string date = formattedDate.Replace(" ", "");
+	var message = TempData["ExtendStay"] ?? string.Empty;
+}
+<script>
+    var msg = '@message';
+    if (msg)
+        alert(msg);
+</script>
+
+@using (Html.BeginForm())
+{
+	<div class="card">
+		<center><h3>Please enter date you are extending to</h3></center>
+		<div class="row">
+			<div class="col-123">
+				<div class="rows">
+					<h4><b>Guest Details :</b></h4>
+					<br><i class="fa fa-id-card"></i> @TempData["name"]<br />
+					<i class="fa fa-id-card"></i> @TempData["surname"]
+					<br>	<i class="fa fa-envelope"></i>   @TempData["email"]
+				</div>
+			</div>
+
+			<div class="col-123">
+				<div class="rows">
+					<h4><b>Reservation :</b></h4>
+					<br /><b>Room Type:</b> @TempData["type"]
+					<br /><b>Reserved for :</b> @TempData["days"] Days
+					<br /><b>Total cost :</b>R @TempData["totalcost"]
+				</div>
+			</div>
+
+			<div class="col-123">
+				<div class="rows">
+					<h4><b>Room Allocated to :</b></h4>
+					<br /><b>Room :</b> @TempData["Room"]
+					<br /><b>Room Floor:</b> @TempData["RoomFloor"]
+					<br /><div style="display:flex"><b>New date:</b><input required id="new-date" style="width:100%; height:50px" type="date" class="form-control" name="date" /></div>
+				</div>
+			</div>
+		</div>
+		<hr />
+		<h2>Extention Days and Cost calculations</h2>
+		<div style="display:flex; align-items:center; justify-content:space-evenly; font-size:20px">
+			<div><b>Extension Days : </b><label id="extension-days">0</label> Day(s)</div>
+			<div><b>Extension Price : R </b><label id="extension-cost">0.00</label></div>
+			<div>
+				<b>Payment method : </b>
+				<select required name="payment" class="form-control">
+					<option disabled selected>--- Select Payment ---</option>
+					<option value="wallet">My Virtual Wallet</option>
+					<option value="payfast">Payfast</option>
+				</select>
+			</div>
+		</div>
+		<hr />
+		<div style=" width:100%; margin:auto">
+			<input type="hidden" id="totalprice" name="total" />
+			<input type="hidden" id="numdays" name="days" />
+			<input type="submit" value="Confirm and Proceed" onclick="return confirm('Are you sure you wants to extend a stay here with us? You will be forwaded to payment');" class="btn btn-success" />
+		</div>
+	</div>
+}
+
+<script>
+	document.getElementById("new-date").addEventListener("change", function () {
+		// Your code to calculate extension days and extension cost goes here
+
+		var checkoutDate = new Date("@date");
+		var newDate = new Date(this.value);
+
+		// Set hours, minutes, seconds, and milliseconds to 0 for both dates
+		checkoutDate.setHours(0, 0, 0, 0);
+		newDate.setHours(0, 0, 0, 0);
+
+		var timeDiff = Math.abs(newDate.getTime() - checkoutDate.getTime());
+		var extensionDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+		if (newDate <= checkoutDate) {
+			document.getElementById("extension-days").innerHTML = "0";
+			document.getElementById("extension-cost").innerHTML = "0.00";
+			document.getElementById("numdays").value = "0";
+			document.getElementById("totalprice").value = "0.00";
+			alert("Please select a date after the current checkout date.");
+			this.value = ""; // Clear the input value
+			return;
+		}
+		document.getElementById("extension-days").innerHTML = extensionDays;
+		var pricePerDay = @TempData["price"];
+		var extensionCost = extensionDays * pricePerDay;
+		document.getElementById("extension-cost").innerHTML = extensionCost.toFixed(0) + ".00";
+		document.getElementById("numdays").value = extensionDays;
+		document.getElementById("totalprice").value = extensionCost.toFixed(0);
+	});
+</script>
+
+<style>
+	.card {
+		background-color: #fff;
+		border: 1px solid #ddd;
+		border-radius: 4px;
+		box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+		padding: 20px;
+		margin-top: 50px;
+	}
+
+	h2 {
+		font-size: 36px;
+		font-weight: bold;
+		text-align: center;
+		margin-bottom: 30px;
+	}
+
+	hr {
+		border: none;
+		border-top: 1px solid #ddd;
+		margin: 30px 0;
+	}
+
+	.row {
+		margin: 20px 0;
+		display: flex;
+		justify-content: space-evenly;
+		align-items: center;
+	}
+
+	.rows h4 {
+		font-size: 24px;
+		font-weight: bold;
+		margin-bottom: 10px;
+	}
+
+	.rows i {
+		margin-right: 10px;
+	}
+
+	.btn {
+		background-color: #4CAF50;
+		border: none;
+		color: white;
+		padding: 10px 20px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 16px;
+		border-radius: 4px;
+		cursor: pointer;
+	}
+
+		.btn:hover {
+			background-color: #45a049;
+		}
+</style>

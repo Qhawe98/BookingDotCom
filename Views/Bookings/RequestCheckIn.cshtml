@@ -1,0 +1,40 @@
+﻿@model BookingDotCom.Models.Reservations.Booking
+@using BookingDotCom.Models
+@{
+	ViewBag.Title = "RequestCheckIn";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	TempData.Keep("CheckInDate");
+	TempData.Keep("CheckOutDate");
+	TempData.Keep("name");
+	TempData.Keep("surname");
+}
+
+<style>
+	.div {
+	}
+</style>
+
+
+@using (Html.BeginForm("RequestCheckIn", "Bookings", FormMethod.Post))
+{
+	@Html.AntiForgeryToken()
+<div style="margin: 5% auto auto auto; width: 50%; height:400px">
+	<h2 style="text-align:center">Request to check-in</h2>
+	<hr />
+	@Html.ValidationSummary("", new { @class = "text-danger" })
+	<hr />
+	<b>Guest :</b>@TempData["name"] @TempData["surname"]
+	<br />
+	<br />
+	<b>Check-in day:</b>@TempData["CheckInDate"]
+	<br />
+	<br />
+	<b>Check-Out day :</b>@TempData["CheckOutDate"]
+	<br />
+	<br />
+	<b>RefNo :</b>@Html.TextBoxFor(m => m.CheckinRefNo, new { @class = "form-control" })
+	<div style="margin-top:2%">
+		<input type="submit" value="Proceed" class="btn btn-success" />
+	</div>
+</div>
+}

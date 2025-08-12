@@ -1,0 +1,81 @@
+﻿@model BookingDotCom.Models.Reservations.Booking
+@{
+	ViewBag.Title = "Create";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	TempData.Keep("type");
+	TempData.Keep("typeID");
+	TempData.Keep("Price");
+	TempData.Keep("Picture");
+	TempData.Keep("CustomerID");
+	TempData.Keep("name");
+}
+
+<style>
+	div {
+		font-size: 20px
+	}
+
+	.form-horizontal {
+		width: auto
+	}
+
+	.form-control {
+		font-size: 20px
+	}
+</style>
+
+
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+
+	<div class="form-horizontal">
+		<h2 style="margin-top:5%; text-align:center">Make reservation</h2>
+		<hr />
+
+		<p style="text-align:center">
+			Hello <b>@TempData["CustomerID"]</b>, Thank you for visiting our hotel, your are attempting to book a <b>@TempData["type"]</b> user room which cost <b>R @TempData["Price"]</b> /day exc. vat. Please complete your booking below and enjoy your stay
+		</p>
+		<hr />
+		@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+		<hr />
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.CheckInDate, "Check-In Date", htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+				<input type="date" name="CheckInDate" class="form-control" />
+				@Html.ValidationMessageFor(model => model.CheckInDate, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+		<div class="form-group">
+			@Html.LabelFor(model => model.CheckOutDate, "Check-Out Date", htmlAttributes: new { @class = "control-label col-md-2" })
+			<div class="col-md-10">
+
+				<input type="datetime-local" name="CheckOutDate" id="CheckOutDate" class="form-control" onchange="formatDate()" />
+				<input type="hidden" name="CheckOutD" id="formattedDate" />
+				@Html.ValidationMessageFor(model => model.CheckOutDate, "", new { @class = "text-danger" })
+			</div>
+		</div>
+
+		<div class="form-group">
+			<div class="col-md-offset-2 col-md-10">
+				<input type="submit" value="Confirm Reservation" class="btn btn-success" />
+			</div>
+		</div>
+	</div>
+}
+
+<script>
+  function formatDate() {
+    var dateInput = document.getElementById("CheckOutDate");
+    var selectedDate = dateInput.value;
+
+    // Convert the selected date to the desired format
+    var formattedDate = selectedDate.replace("T", " ") + ":00";
+
+    // Set the value of the hidden input field
+    document.getElementById("formattedDate").value = formattedDate;
+  }
+</script>
+

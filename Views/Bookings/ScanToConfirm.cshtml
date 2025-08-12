@@ -1,0 +1,95 @@
+﻿
+@{
+	ViewBag.Title = "ScanToConfirm";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var message = TempData["Success"] ?? string.Empty;
+}
+<script>
+    var msg = '@message';
+    if (msg)
+        alert(msg);
+</script>
+
+<style>
+
+	.form-horizontal {
+		width: 100%
+	}
+</style>
+
+
+@using (Html.BeginForm("ScanToConfirm", "Bookings", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+
+	<div style="text-align: center; margin:auto; width:90%">
+		<h2 style="text-align:center">Scan your QR-Code here</h2>
+		<hr />
+		<div style="display:flex; justify-content:space-between">
+			<div>
+				<label style="font-size:medium"><b>Live WebCam</b></label>
+				<hr />
+				<div style="text-align: center; margin:auto; width:90%" id="my_camera"></div>
+				<br />
+				<input type="button" id="takeshot" value="Capture QR Code" onClick="take_snapshot()">
+			</div>
+			<div>
+				<label style="font-size:medium"><b>Captured QR Code</b></label>
+				<hr />
+				<div id="results">Your captured image will appear here...</div>
+				<br />
+				<a href="~/Bookings/DecodeQR">Decode</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- First, include the Webcam.js JavaScript Library -->
+	<script type="text/javascript" src="~/Scripts/WebCamJS2/webcam.min.js"></script>
+	<!-- Configure a few settings and attach camera -->
+	<script language="JavaScript">
+		Webcam.set({
+			width: 320,
+			height: 240,
+			image_format: 'jpeg',
+			jpeg_quality: 90
+		});
+		Webcam.attach('#my_camera');
+	</script>
+
+	<!-- Code to handle taking the snapshot and displaying it locally -->
+	<script language="JavaScript">
+
+		window.onload = function () {
+			setinterval(function () { take_snapshot() }, 5000);
+			window.location.href = '/Home/Index';
+		}
+		function take_snapshot() {
+			// take snapshot and get image data
+			Webcam.snap(function (data_uri) {
+				// display results in page
+				document.getElementById('results').innerHTML =
+					'<img id="base64image" src="' + data_uri + '"/>';
+				window.location.href = '/RoomTypes/Index';
+			});
+
+
+
+			var file = document.getElementById("base64image").src;
+
+			var formdata = new FormData();
+			formdata.append("base64image", file);
+
+			$.ajax({
+				url: "https://localhost:44320/Bookings/SaveImage",
+				type: "POST",
+
+				data: formdata,
+				processData: false,
+				contentType: false
+			});
+
+		}
+	</script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+}
+
+

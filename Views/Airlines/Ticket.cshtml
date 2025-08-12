@@ -1,0 +1,41 @@
+﻿@model IEnumerable<BookingDotCom.Models.Flights.Flight>
+
+@{
+	ViewBag.Title = "Ticket";
+}
+<link href="~/Style/FlightTicket.css" rel="stylesheet" />
+
+<center><h2 style="color:#fff">Your Flight Tcket</h2></center>
+
+<hr />
+
+@foreach (var item in Model)
+{
+	<div class="ticket airline">
+		<div class="top">
+			<h1>boarding pass</h1>
+			<div class="top--side">
+				<i class="fas fa-plane"></i>
+				<p>@item.departure</p>
+				<p>@item.destination</p>
+			</div>
+		</div>
+		<div class="bottom">
+			<div class="column">
+				<div class="row row-2">
+					<p><span>Deaprt Date</span>@item.date</p>
+					<p class="row--center"><span>Depart Time</span>@item.time</p>
+				</div>
+				<hr />
+				<div class="row row-3">
+					<p><span>Passenger</span>@item.Name</p>
+					<p class="row--right"><span>Seat</span>@item.seat</p>
+				</div>
+			</div>
+			<div>
+				<a><img src="data:image/png;base64,@Convert.ToBase64String(item.Barcode, 0, item.Barcode.Length)" style="width: 200px;margin-left:15%; height: 120px" alt="" /></a>
+			</div>
+		</div>
+	</div>
+}
+

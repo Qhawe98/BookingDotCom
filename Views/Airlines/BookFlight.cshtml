@@ -1,0 +1,102 @@
+﻿@model IEnumerable<BookingDotCom.Models.Flights.Airline>
+@{
+	ViewBag.Title = "BookFlight";
+	double total = ViewBag.Price;
+}
+
+<center><h2 style="color:#fff">Update Your Details</h2></center>
+
+<style>
+	.flight-details {
+		background-color: #f2f2f2;
+		padding: 20px;
+		border-radius: 10px;
+		box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		font-size: 20px;
+	}
+
+		.flight-details h2 {
+			margin-top: 0;
+		}
+
+		.flight-details p {
+			margin: 10px 0;
+		}
+
+		.flight-details label {
+			margin-top: 20px;
+		}
+
+		.flight-details input[type="range"] {
+			width: 100%;
+		}
+
+	#seat-value {
+		display: inline-block;
+		margin-left: 10px;
+		font-weight: bold;
+		font-size: 18px;
+	}
+
+	button {
+		margin-top: 20px;
+		padding: 10px 20px;
+		border: none;
+		background-color: #3498db;
+		color: white;
+		font-size: 18px;
+		border-radius: 5px;
+		cursor: pointer;
+	}
+
+		button:hover {
+			background-color: #2980b9;
+		}
+</style>
+
+@foreach (var i in Model)
+{
+	<form method="post" class="flight-details">
+		<h2>Flight Details</h2>
+		<p><b>Departure:</b> @i.City</p>
+		<p><b>Destination: </b>@ViewBag.Destination</p>
+		<p><b>Time:</b> @ViewBag.Time</p>
+		<p><b>Price/Seat:</b> @total.ToString("R0.00")</p>
+		<p><b>Date:</b> @ViewBag.Date</p>
+		<p><b>Airline:</b> @i.Name</p>
+		<p><b>Airport:</b> @ViewBag.Airport</p>
+		<label for="seats">Name:</label>
+		<input type="text" class="form-control" placeholder="Enter Name and Surname" name="name" />
+		<label for="seats">Email:</label>
+		<input type="text" class="form-control" placeholder="Enter email" name="email" />
+		<hr />
+		<div><strong>Total: </strong><span id="total">R @total</span></div>
+
+
+		<input type="hidden" name="id" value="@i.Id" />
+		<input type="hidden" name="total" value="@total" />
+		<input type="hidden" name="airport" value="@ViewBag.Airport" />
+		<input type="hidden" name="date" value="@ViewBag.Date" />
+		<input type="hidden" name="time" value="@ViewBag.Time" />
+		<input type="hidden" name="destination" value="@ViewBag.Destination" />
+		<button>Submit</button>
+	</form>
+
+	<script>
+    const seatSlider = document.getElementById("seats");
+    const seatValue = document.getElementById("seat-value");
+    const totalSpan = document.getElementById("total");
+    const total = @total;
+
+    seatSlider.oninput = function() {
+        seatValue.textContent = this.value;
+        totalSpan.textContent = "R " + (total * this.value).toFixed(2);
+    };
+	</script>
+
+
+}
+

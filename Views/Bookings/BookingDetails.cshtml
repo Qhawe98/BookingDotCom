@@ -1,0 +1,39 @@
+﻿@model IEnumerable<BookingDotCom.Models.Reservations.Booking>
+
+@{
+    ViewBag.Title = "BookingDetails";
+}
+
+
+@foreach (var item in Model) {
+  	<div style="background-color:white; padding:2%;font-size:16px">
+  		<h1>Hotel Reservation Report</h1>
+  		<hr />
+		<div>
+			<p>Dear @item.name @item.surname ,</p>
+			<p>We would like to take a moment to express our sincere gratitude for choosing to stay with us at our hotel. We hope that you had a wonderful experience during your stay and that our staff was able to provide you with the level of service and hospitality that we strive to offer all of our guests. Your satisfaction is our top priority, and we are delighted to know that we were able to exceed your expectations.</p>
+			<p>We would like to extend an invitation for you to come back and stay with us again in the future. We are confident that you will find our hotel to be the perfect destination for your next trip, and we look forward to the opportunity to welcome you back. If there is anything we can do to make your next stay even more enjoyable, please do not hesitate to let us know.</p>
+			<p>Please find your reservation details below. Thank you once again for choosing to stay with us, and we hope to have the pleasure of serving you again soon.</p>
+			<p>Best regards,</p>
+			<p>Hollywood Hotel</p>
+			<hr />
+			<center><h2>Reservation Details</h2></center>
+			<table>
+				<tbody>
+					<tr class="reservationRow @if (item.CheckedIn && !item.CheckedOut) { <text>checkedIn</text> } else if (item.CheckedIn && item.CheckedOut) { <text>checkedOut</text> } else { <text>notCheckedIn</text> }">
+						<td>@item.RefNo</td>
+						<td>@item.name</td>
+						<td>@item.surname</td>
+						<td>@item.type</td>
+						<td>@item.days Day(s)</td>
+					</tr>
+				</tbody>
+			</table>
+			<br />
+			<br />
+			<br />
+			<h3><b>Signature: </b><img src="@item.signature" style="border-bottom:1px solid black; width:200px; height:100px" alt="signature" /></h3>
+		</div>
+  	</div>
+}
+

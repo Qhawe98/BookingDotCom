@@ -1,0 +1,62 @@
+﻿@model IEnumerable<BookingDotCom.Models.HotelDetails.Room>
+
+@{
+	ViewBag.Title = "Index";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<div class="form-horizontal">
+	<h2 style="text-align:center">Rooms</h2>
+	<p>
+		<a href="@Url.Action("Create", "Rooms")">Add More &nbsp;<i class="fa fa-add"></i></a>
+	</p>
+	<table class="table">
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.RoomNo)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.type)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.RoomFloor)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.RoomKey)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.status)
+			</th>
+			<th></th>
+		</tr>
+
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.RoomNo)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.type)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.RoomFloor)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.RoomKey)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.status)
+				</td>
+				<td>
+					@Html.ActionLink("Edit", "Edit", new { id = item.roomID }) |
+					@Html.ActionLink("Details", "Details", new { id = item.roomID }) |
+					@Html.ActionLink("Delete", "Delete", new { id = item.roomID })
+				</td>
+			</tr>
+		}
+
+	</table>
+</div>

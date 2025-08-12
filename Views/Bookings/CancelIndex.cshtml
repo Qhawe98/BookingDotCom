@@ -1,0 +1,49 @@
+﻿@model IEnumerable<BookingDotCom.Models.Reservations.Cancel>
+
+@{
+    ViewBag.Title = "CancelIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>CancelIndex</h2>
+
+<p>
+   <a class="btn btn-primary" href="@Url.Action("CancelStats", "Bookings")">Booking Stats</a>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.RefNo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.reason)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.otherReason)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.status)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.RefNo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.reason)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.otherReason)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.status)
+        </td>
+        <td>
+           
+        </td>
+    </tr>
+}
+</table>

@@ -1,0 +1,49 @@
+﻿@{
+	ViewBag.Title = "Payment Successful";
+}
+
+<style>
+
+	.card {
+		background-color: #fff;
+		border-radius: 5px;
+		box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+		margin: 20px auto;
+		max-width: 500px;
+		padding: 20px;
+		text-align: center;
+	}
+
+		.card h2 {
+			color: #34c759;
+		}
+
+		.card p {
+			font-size: 18px;
+			line-height: 1.5;
+			margin-bottom: 20px;
+		}
+
+		.card a {
+			background-color: #34c759;
+			border: none;
+			border-radius: 3px;
+			color: #fff;
+			cursor: pointer;
+			font-size: 16px;
+			padding: 10px 20px;
+			transition: background-color 0.3s;
+			text-decoration:none;
+		}
+
+			.card a:hover {
+				background-color: #28a745;
+			}
+
+</style>
+
+<div class="card">
+	<h2>Payment Successful</h2>
+	<p>Thank you for your payment. Your transaction has been processed successfully.</p>
+	<a href="~/Home/Index">Return To Homepage</a>
+</div>

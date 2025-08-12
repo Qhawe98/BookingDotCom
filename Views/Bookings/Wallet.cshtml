@@ -1,0 +1,152 @@
+﻿@model IEnumerable<BookingDotCom.Models.VirtualWallet.Wallet>
+
+@{
+	ViewBag.Title = "Wallet";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+
+	.container {
+		width: stretch;
+		margin: auto;
+		padding: 20px;
+		background-color: #FFF;
+		box-shadow: 0px 0px 10px #888888;
+	}
+
+	h1 {
+		font-size: 30px;
+		color: #333;
+		margin-bottom: 10px;
+		text-align: center;
+	}
+
+	table {
+		border-collapse: collapse;
+		width: 100%;
+		margin-bottom: 20px;
+	}
+
+	th, td {
+		padding: 3%;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+		font-size: large
+	}
+
+	th {
+		background-color: #4CAF50;
+		color: #FFF;
+	}
+
+	.image {
+		width: 100px;
+		height: 100px;
+		object-fit: cover;
+		border-radius: 50%;
+		margin-right: 10px;
+	}
+
+	.status {
+		text-align: center;
+		padding: 5px;
+		color: #FFF;
+		border-radius: 5px;
+		font-size: 14px;
+		font-weight: bold;
+	}
+
+	.confirmed {
+		background-color: #4CAF50;
+	}
+
+	.pending {
+		background-color: #FFA500;
+	}
+
+	.cancelled {
+		background-color: #FF0000;
+	}
+
+	.button {
+		background-color: #4CAF50;
+		border: none;
+		color: #FFF;
+		padding: 10px 20px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 16px;
+		margin-top: 20px;
+		cursor: pointer;
+	}
+
+		.button:hover {
+			background-color: #3e8e41;
+		}
+</style>
+
+<h2>My Virtual Wallet</h2>
+
+<table class="table">
+	<tr>
+		<th>
+			@Html.DisplayNameFor(model => model.Email)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.Name)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.Surname)
+		</th>
+		<th>
+			@Html.DisplayName("Amount in my wallet")
+		</th>
+		<th>
+			@Html.DisplayName("Bought Bookings")
+		</th>
+		<th>
+			@Html.DisplayName("Sold Bookings")
+		</th>
+		<th>
+			@Html.DisplayName("Laundries Made")
+		</th>
+		<th>
+			@Html.DisplayName("Pending Sale")
+		</th>
+		<th></th>
+	</tr>
+
+	@foreach (var item in Model)
+	{
+		<tr>
+			<td>
+				@Html.DisplayFor(modelItem => item.Email)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.Name)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.Surname)
+			</td>
+			<td>
+				@item.amount.ToString("R 0.00")
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.boughtBookings)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.soldBookings)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.laundries)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.pendingSale)
+			</td>
+		</tr>
+	}
+
+</table>

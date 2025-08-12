@@ -1,0 +1,138 @@
+﻿@model IEnumerable<BookingDotCom.Models.Reservations.Booking>
+
+@{
+    ViewBag.Title = "CheckRefNo";
+}
+<style>
+
+	.container {
+		width: 80%;
+		margin: auto;
+		padding: 20px;
+		background-color: #FFF;
+		box-shadow: 0px 0px 10px #888888;
+	}
+
+	h1 {
+		font-size: 30px;
+		color: #333;
+		margin-bottom: 10px;
+		text-align: center;
+	}
+
+	table {
+		border-collapse: collapse;
+		width: 100%;
+		margin-bottom: 20px;
+	}
+
+	th, td {
+		padding: 5%;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+		font-size: large
+	}
+
+	th {
+		background-color: #4CAF50;
+		color: #FFF;
+	}
+
+	.image {
+		width: 100px;
+		height: 100px;
+		object-fit: cover;
+		border-radius: 50%;
+		margin-right: 10px;
+	}
+
+	.status {
+		text-align: center;
+		padding: 5px;
+		color: #FFF;
+		border-radius: 5px;
+		font-size: 14px;
+		font-weight: bold;
+	}
+
+	.confirmed {
+		background-color: #4CAF50;
+	}
+
+	.pending {
+		background-color: #FFA500;
+	}
+
+	.cancelled {
+		background-color: #FF0000;
+	}
+
+	.button {
+		background-color: #4CAF50;
+		border: none;
+		color: #FFF;
+		padding: 10px 20px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 16px;
+		margin-top: 20px;
+		cursor: pointer;
+	}
+
+		.button:hover {
+			background-color: #3e8e41;
+		}
+</style>
+<center><h2>My Bookings</h2></center>
+
+<table class="table">
+	<tr>
+		<th>
+			@Html.DisplayNameFor(model => model.RefNo)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.name)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.surname)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.email)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.type)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.status)
+		</th>
+		<th></th>
+	</tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.RefNo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.surname)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.email)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.type)
+        </td>
+		<td>
+			<b class="text-success">@Html.DisplayFor(modelItem => item.status)</b>
+		</td>
+        <td>
+			<a href="~/Bookings/CustomerIndex?refNo=@item.RefNo">View Booking</a>
+        </td>
+    </tr>
+}
+
+</table>

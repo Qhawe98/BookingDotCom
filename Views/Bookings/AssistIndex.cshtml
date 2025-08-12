@@ -1,0 +1,83 @@
+﻿@model IEnumerable<BookingDotCom.Models.Reservations.Booking>
+
+@{
+    ViewBag.Title = "AssistIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>AssistIndex</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.RefNo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.surname)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.type)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.totalcost)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.check_InDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.check_OutDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CheckIntatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.depositState)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.RefNo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.surname)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.email)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.type)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.totalcost)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.check_InDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.check_OutDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CheckIntatus)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.depositState)
+        </td>
+    </tr>
+}
+
+</table>

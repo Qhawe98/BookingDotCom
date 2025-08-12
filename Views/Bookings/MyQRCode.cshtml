@@ -1,0 +1,84 @@
+﻿@model IEnumerable<BookingDotCom.Models.Reservations.Booking>
+@{
+	ViewBag.Title = "MyQRCode";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/HtmlPDFjs/jquery.min.js"></script>
+<link href="https://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<style>
+
+	body {
+		background-color: #001f3f;
+	}
+	.card{
+		width:50%;
+		margin:auto;
+		text-align:center;
+		background-color:#5f5959;
+		padding:5%;
+		color:white;
+	}
+</style>
+
+@foreach (var item in Model)
+{
+	<div class="card" id="invoice">
+		<div class="row d-flex justify-content-between px-3 top">
+			<div class="d-flex">
+				<h2 style="text-align:center;"><b>Hollywood Hotel Check-in QR Code</b></h2>
+				<h5 style="text-align:center; font-size:20px; color:white">Scan this QR Code at the receptionist to check-in</h5>
+			</div>
+		</div>
+		<hr />
+		<div class="row d-flex justify-content-center">
+			<div class="col-123">
+				<div class="row d-flex icon-content">
+					@if (item.QRCodeImage != null)
+					{
+						var base64 = Convert.ToBase64String(inArray: item.QRCodeImage);
+						var imgSrc = string.Format(format: "data:image/gif;base64,{0}", arg0: base64);
+						<span class="group"> <img src="@imgSrc " style="width:300px;height:300px;" /> </span>
+					}
+				</div>
+
+			</div>
+		</div>
+	</div>
+}
+<hr />
+<a href="javascript:void(0)" style=" font-size:20px; padding:1%" class="btn-download">Download QR Code PDF  </a>
+<script src="~/HtmlPDFjs/jspdf.debug.js"></script>
+<script src="~/HtmlPDFjs/html2canvas.min.js"></script>
+<script src="~/HtmlPDFjs/html2pdf.min.js"></script>
+<script>
+	const options = {
+		margin: 0.5,
+		filename: 'CheckInQRCode.pdf',
+		image:
+		{
+			type: 'jpeg',
+			quality: 500
+		},
+		html2canvas:
+		{
+			scale: 1
+		},
+		jsPDF:
+		{
+			unit: 'in',
+			format: 'letter',
+			orientation: 'portrait'
+		}
+	}
+
+	$('.btn-download').click(function (e) {
+		e.preventDefault();
+		const element = document.getElementById('invoice');
+		html2pdf().from(element).set(options).save();
+	});
+</script>
+

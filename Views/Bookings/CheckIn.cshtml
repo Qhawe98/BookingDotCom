@@ -1,0 +1,34 @@
+﻿@model BookingDotCom.Models.Reservations.Booking
+@using BookingDotCom.Models
+@{
+	ViewBag.Title = "RequestCheckIn";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	TempData.Keep("CheckInDate");
+	TempData.Keep("CheckOutDate");
+	TempData.Keep("name");
+	TempData.Keep("surname");
+}
+
+
+@using (Html.BeginForm("Checkin", "Bookings", FormMethod.Post, new {@class="form-horizontal"}))
+{
+	@Html.AntiForgeryToken()
+<div style="margin: 5% auto auto auto; width: 50%; height:400px">
+	<h2 style="text-align:center">Initiate Check-in here</h2>
+	<hr />
+	@Html.ValidationSummary("", new { @class = "text-danger" })
+	<hr />
+	<b>Guest :</b>@TempData["name"] @TempData["surname"]
+	<br />
+	<br />
+	<b>Check-in day:</b>@TempData["CheckInDate"]
+	<br />
+	<br />
+	<b>Check-Out day :</b>@TempData["CheckOutDate"]
+	<br />
+	<br />
+	<div style="margin-top:2%">
+		<input type="submit" value="Proceed" onclick="return confirm('Are you sure you want to check in this guest?');" class="btn btn-success" />
+	</div>
+</div>
+}

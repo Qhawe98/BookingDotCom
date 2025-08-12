@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="~/fontawesome-free-6.1.2-web/fontawesome-free-6.1.2-web/css/all.css" rel="stylesheet" />
+    <style>
+
+        .form-horizontal {
+            background-color: #fff;
+            padding: 2%;
+        }
+
+        .navBar {
+            background-color: yellow;
+            z-index: 1000;
+        }
+
+        .logo-right {
+            background-color: rgba(255,255,255,1);
+            padding: 2%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 20px;
+            position: fixed;
+            top: 5%;
+            right: 0;
+            left: auto; 
+            width: auto;
+            min-width: 0; 
+            flex-wrap: wrap;
+            box-sizing: border-box;
+            float: none;
+            max-width: calc(100% - 15%);
+        }
+
+            .logo-right a {
+                font-weight: bold;
+                font-size: large;
+                text-decoration: none;
+                height: 100%;
+                margin-right: 0;
+                white-space: nowrap;
+            }
+
+                .logo-right a:hover {
+                    color: black;
+                    background-color: aliceblue;
+                }
+
+        body {
+            background-color: #001f3f;
+        }
+
+        .wrapper {
+            max-width: 700px;
+            width: 100%;
+            margin: auto;
+            padding: 25px 30px;
+            border-radius: 5px;
+        }
+
+            .wrapper .title {
+                font-size: 35px;
+                font-weight: 600;
+                text-align: center;
+                line-height: 100px;
+                user-select: none;
+                border-radius: 15px 15px 0 0;
+            }
+
+
+        .content form .user-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 20px 0 12px 0;
+        }
+
+        form .user-details .input-box {
+            margin-bottom: 15px;
+            width: calc(100% / 2 - 20px);
+        }
+
+        form .input-box span.details {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .user-details .input-box input {
+            height: 45px;
+            width: 100%;
+            outline: none;
+            font-size: 16px;
+            border-radius: 5px;
+            padding-left: 15px;
+            border-bottom-width: 2px;
+            transition: all 0.3s ease;
+        }
+
+
+        form .button {
+            height: 60px;
+            margin: 35px 0
+        }
+
+            form .button input {
+                height: 100%;
+                width: 100%;
+                border-radius: 5px;
+                border: none;
+                font-size: 18px;
+                font-weight: 500;
+                letter-spacing: 1px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+
+        .logo-left {
+            background-color: rgba(255 255 255);
+            width: 15%;
+            display: flex;
+            align-items: center;
+            padding: .4%;
+            float: left;
+            position: fixed;
+            top: 5%;
+            left: 0;
+            right: 0;
+        }
+
+        .vacation-text {
+            margin-right: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .circle {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background-color: navy;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .circle span {
+                color: white;
+                font-weight: bold;
+                font-size: 25px;
+            }
+
+        h1 {
+            font-size: 30px;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+            background-color: #fff;
+        }
+
+        th, td {
+            padding: 3%;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            font-size: large
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: #FFF;
+        }
+    </style>
+</head>
+<body style="background-image: url('../../images/bg2.jpeg'); background-size: cover; background-repeat: no-repeat; background-position: center center; transition: background-image 1s ease-in-out; ">
+    <div class="navBar">
+        <div class="logo-left">
+            <div class="vacation-text">Vacation</div>
+            <div class="circle">
+                <span>.COM</span>
+            </div>
+        </div>
+
+        <div class="logo-right">
+
+            <a href="@Url.Action("Index", "Home")">Home</a>
+            @if (User.IsInRole("Customer"))
+            {
+                <a href="@Url.Action("SearchRoom", "Bookings")">Reserve</a>
+                <a href="@Url.Action("CheckRefNo", "Bookings")">My Booking</a>
+                <a href="@Url.Action("CustomerIndexHis", "Bookings")">Booking History</a>
+                <a href="@Url.Action("Cancel", "Bookings")">Cancel Booking</a>
+                <a href="@Url.Action("SearchSell", "Bookings")">Buy Booking</a>
+                <a href="@Url.Action("Wallet", "Bookings")">Wallet</a>
+
+            }
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a href="@Url.Action("ReceptionIndex", "Account")">Receptionist</a>
+                <a href="@Url.Action("Index", "Airports")">Airports</a>
+                <a href="@Url.Action("Index", "Airlines")">Airlines</a>
+            }
+
+            @if (User.IsInRole("Assistant"))
+            {
+                <a href="@Url.Action("AdminIndex","Bookings")">Bookings</a>
+                <a href="@Url.Action("AdminIndex","Airlines")">Flights</a>
+                <a href="@Url.Action("Index","Hotels")">Hotels</a>
+                <a href="@Url.Action("QRCode","Bookings")">Check-In</a>
+                <a href="@Url.Action("QRCodeOut","Bookings")">Check-Out</a>
+                <a href="@Url.Action("Board","Airlines")">Boarders</a>
+            }
+
+            @Html.Partial("_LoginPartial")
+        </div>
+    </div>
+    <div class="container body-content" style="margin-top:8%">
+        @RenderBody()
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,252 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box !important;
+}
+
+body {
+    background-image: url('../images/hotel.jpeg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-attachment: fixed;
+}
+
+th {
+    color: black
+}
+
+div .card {
+    width: 80%;
+    margin: 5% auto auto auto;
+    z-index: 0;
+    height: auto;
+    background-color: rgb(255, 255, 255, 0.7);
+    padding-bottom: 20px;
+    margin-bottom: 90px;
+    border-radius: 10px;
+    padding-bottom: 4.5%;
+}
+
+nav {
+    margin: 0 auto;
+    height: auto;
+    display: inline-block;
+    background-color: rgb(255, 255, 255);
+    z-index: 10000;
+    position: fixed;
+    top: 0px;
+    width: 100%;
+}
+
+    nav ul {
+        margin: 0;
+        padding: 0;
+        list-style-type: none;
+        float: left;
+        display: inline-block;
+    }
+
+        nav ul li {
+            position: relative;
+            margin: 0 20px 0 0;
+            float: left;
+            display: inline-block;
+        }
+
+li > a:after {
+    content: ' »';
+}
+/* Change this in order to change the Dropdown symbol */
+
+li > a:only-child:after {
+    content: '';
+}
+
+nav ul li a {
+    padding: 20px;
+    display: inline-block;
+    color: black;
+    text-decoration: none;
+}
+
+    nav ul li a:hover {
+        opacity: 0.5;
+        text-decoration: none
+    }
+
+nav ul li ul {
+    display: none;
+    position: absolute;
+    left: 0;
+    background: #37bc9b;
+    float: left;
+}
+
+    nav ul li ul li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255,255,255,.3);
+    }
+
+nav ul li:hover ul {
+    display: block;
+    background-color: rgb(255, 255, 255);
+}
+
+.users {
+    float: right;
+}
+
+
+/*-----MENU CARD STARTS-----*/
+
+
+.pcard {
+    display: flex;
+    justify-content: space-between;
+    margin: 5% auto auto auto;
+    width: 70%
+}
+
+.product-card {
+    padding: 0;
+    margin: 0;
+    margin: 10px auto;
+    width: 200px;
+    height: 420px;
+    border-radius: 10px;
+    background-color: rgb(255, 255, 255, 0.7);
+    box-shadow: 5px 5px 7px #686868;
+}
+
+    .product-card .product-img {
+        width: 100%;
+    }
+
+    .product-card .product-info {
+        padding: 15px;
+        padding-top: 0;
+    }
+
+        .product-card .product-info .product-title {
+            text-transform: capitalize;
+            font-weight: 400;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .product-card .product-info .product-price {
+            display: flex;
+            flex-wrap: wrap;
+            text-align: center;
+            font-weight: 700;
+        }
+
+            .product-card .product-info .product-price;
+            span {
+                width: calc(50% - (5px * 2));
+                padding: 5px;
+                display: block;
+            }
+
+            .product-card .product-info .product-price .product-price-new {
+                font-size: 1em;
+            }
+
+            .product-card .product-info .product-price .product-price-old {
+                font-size: 0.75em;
+                text-decoration: line-through;
+                color: #a7a7a7;
+            }
+
+        .product-card .product-info .product-rate {
+            margin: 10px 0;
+        }
+
+            .product-card .product-info .product-rate .icon {
+                margin: 3px;
+                color: #a7a7a7;
+            }
+
+                .product-card .product-info .product-rate .icon.active {
+                    color: #686868;
+                }
+
+        .product-card .product-info .product-description {
+            line-height: 1.5;
+            margin: 10px 0 20px 0;
+            color: #686868;
+        }
+
+        .product-card .product-info .product-btn {
+            font-weight: 700;
+        }
+
+            .product-card .product-info .product-btn button {
+                display: block;
+                width: 100%;
+                background-color: #28a745;
+                color: #fff;
+                padding: 10px;
+                font-size: 1em;
+                font-weight: 700;
+                border-radius: 5px;
+                text-transform: uppercase;
+                transition: background-color 0.5s ease-in-out;
+                cursor: pointer;
+                border: 0;
+            }
+
+                .product-card .product-info .product-btn button:hover {
+                    background-color: #1e7e34;
+                }
+
+                .product-card .product-info .product-btn button .icon {
+                    margin: 0 10px;
+                }
+
+
+/*-----MENU CARD ENDS-----*/
+
+
+
+
+table {
+    width: inherit;
+    margin: auto;
+    border-collapse: collapse;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 15px;
+    background-color: rgb(255, 255, 255, 0.7);
+    color: #fff;
+}
+
+th {
+    text-align: left;
+}
+
+thead th {
+    background-color: #37bc9b;
+}
+
+tbody tr:hover {
+    background-color: rgb(255, 255, 255, 0.1);
+}
+
+tbody td {
+    position: relative;
+    color: black
+}
+
+    tbody td:hover:before {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -9999px;
+        bottom: -9999px;
+        background-color: rgba(255,255,255,0.2);
+        z-index: -1;
+    }

@@ -1,0 +1,44 @@
+﻿
+@{
+	ViewBag.Title = "SearchSell";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var message = TempData["Search"] ?? string.Empty;
+}
+<script>
+    var msg = '@message';
+    if (msg)
+        alert(msg);
+</script>
+
+<style>
+	div.col-md-10.form-control {
+		width: 200px;
+	}
+</style>
+
+<center><h2>Search for available on sale reservation</h2></center>
+
+<form class="form-horizontal" method="post" style="display:flex;justify-content:space-between; width:70%; height:150px; margin:auto">
+		<div class="col-md-10">
+			@Html.Label("Room type")
+			<select required name="type" class="form-control" style="width:200px">
+				<option value="">--- Pick room type ---</option>
+				<option value="Double"> Double</option>
+				<option value="Single">Single</option>
+			</select>
+		</div>
+
+		<div class="col-md-10">
+			@Html.Label("Start Searching From")
+			<input required type="date" name="startDate" class="form-control" />
+		</div>
+
+		<div class="col-md-10">
+			@Html.Label("End Search")
+			<input required type="date" name="endDate" class="form-control" />
+		</div>
+		<div class="col-md-10">
+			<br />
+			<input type="submit" class="btn btn-primary" style="height:35pX" value="Search" />
+		</div>
+</form>

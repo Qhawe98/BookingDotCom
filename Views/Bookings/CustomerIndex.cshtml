@@ -1,0 +1,167 @@
+﻿@model IEnumerable<BookingDotCom.Models.Reservations.Booking>
+
+@{
+	ViewBag.Title = "Booking Report";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var successmessage = TempData["SuccessMessage"] ?? string.Empty;
+	var message = TempData["Success123"] ?? string.Empty;
+	var Extendmessage = TempData["Extend"] ?? string.Empty;
+}
+
+<script>
+    var msg = '@message';
+    if (msg)
+        alert(msg);
+</script>
+
+<script>
+    var msg = '@successmessage';
+    if (msg)
+        alert(msg);
+</script>
+
+<script>
+    var msg = '@Extendmessage';
+    if (msg)
+        alert(msg);
+</script>
+
+<style>
+
+	.container {
+		width: stretch;
+		margin: auto;
+		padding: 20px;
+		background-color: #FFF;
+		box-shadow: 0px 0px 10px #888888;
+	}
+
+	h1 {
+		font-size: 30px;
+		color: #333;
+		margin-bottom: 10px;
+		text-align: center;
+	}
+
+	table {
+		border-collapse: collapse;
+		width: 100%;
+		margin-bottom: 20px;
+	}
+
+	th, td {
+		padding: 3%;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+		font-size: large
+	}
+
+	th {
+		background-color: #4CAF50;
+		color: #FFF;
+	}
+
+	.image {
+		width: 100px;
+		height: 100px;
+		object-fit: cover;
+		border-radius: 50%;
+		margin-right: 10px;
+	}
+
+	.status {
+		text-align: center;
+		padding: 5px;
+		color: #FFF;
+		border-radius: 5px;
+		font-size: 14px;
+		font-weight: bold;
+	}
+
+	.confirmed {
+		background-color: #4CAF50;
+	}
+
+	.pending {
+		background-color: #FFA500;
+	}
+
+	.cancelled {
+		background-color: #FF0000;
+	}
+
+	.button {
+		background-color: #4CAF50;
+		border: none;
+		color: #FFF;
+		padding: 10px 20px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 16px;
+		margin-top: 20px;
+		cursor: pointer;
+	}
+
+		.button:hover {
+			background-color: #3e8e41;
+		}
+</style>
+
+@foreach (var item in Model)
+{
+	double remanding = 0;
+	double total = 0;
+	<h1>My Booking Report #@item.RefNo</h1>
+	<br />
+	<h3 style="text-align:center">
+		Your amount due is @if (item.isExtended == true)
+		{
+			<b>@item.bookingtotal.ToString("R0.00")</b><p>Your extend amount has been settled</p>
+		}
+		else
+		{
+			<b>@item.bookingtotal.ToString("R0.00")</b>
+		}
+		(<b style="color:green"> @item.status </b>)
+	</h3>
+	<table>
+		<thead>
+			<tr>
+				<th>Customer Name</th>
+				<th>Email</th>
+				<th>Room Picture</th>
+				<th>Daily Cost</th>
+				<th>Total Cost</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>@item.name @item.surname</td>
+				<td>@item.email</td>
+				<td>
+					@if (item.Picture != null)
+					{
+						var base64 = Convert.ToBase64String(inArray: item.Picture);
+						var imgSrc = string.Format(format: "data:image/gif;base64,{0}", arg0: base64);
+						<img src="@imgSrc " class="image" />
+					}
+				</td>
+				<td>@item.Price.ToString("R0.00") * @item.days Days</td>
+				<td>
+					@item.totalcost.ToString("R0.00") IncL. VAT(15%)
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	if (item.paymentState == false && item.depositState == true && item.status != "Pending cancelation request")
+	{
+		<a style="margin:auto auto auto 5%" class="btn btn-warning" href="@Url.Action("PayRemainder","PaymentBook",new {TotalPrice=
+																			 remanding=Math.Round(item.bookingtotal), id=item.BookingID})"><i class="fa fa-circle-xmark"></i> Pay Remainding Amount</a>
+	}
+	if (item.isCheckinConfirmed == true && item.isExtended == false)
+	{
+		<a style="float:left; margin-left:1%" class="btn btn-warning" href="~/Bookings/ExtendStay?id=@item.BookingID"><i class="fa fa-up-right-from-square"></i> Extend Stay</a>
+	}
+}
+

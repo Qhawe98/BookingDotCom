@@ -1,0 +1,110 @@
+﻿@model IEnumerable<BookingDotCom.Models.Flights.Flight>
+
+@{
+	ViewBag.Title = "AdminIndex";
+}
+
+
+<div style="background-color:white	;padding:20px">
+	<h2>Flights Index For Admin</h2>
+	<hr />
+	<p>
+		<label>Filter:</label><select id="status" class="form-control" style="background-color:gray; color:white">
+			<option value="all">All</option>
+			<option value="NotBoarded">Not Boarded</option>
+			<option value="Boarded">Boarded</option>
+		</select>
+	</p>
+	<hr />
+	<div id="counts" style="font-size:18px;text-align:center">
+		<span id="boarded"></span> Boarded,
+		<span id="notboarded"></span> Not Boarded
+	</div>
+</div>
+<hr />
+<table class="table">
+	<tr>
+		<th>
+			@Html.DisplayNameFor(model => model.Name)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.Email)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.seat)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.time)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.date)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.departure)
+		</th>
+		<th>
+			@Html.DisplayNameFor(model => model.destination)
+		</th>
+		<th></th>
+	</tr>
+
+	@foreach (var item in Model)
+	{
+		<tr class="reservationRow @if (item.isBoarded==true) { <text>Boarded</text> } else { <text>NotBoarded</text> }">
+			<td>
+				@Html.DisplayFor(modelItem => item.Name)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.Email)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.seat)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.time)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.date)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.departure)
+			</td>
+			<td>
+				@Html.DisplayFor(modelItem => item.destination)
+			</td>
+			<td>
+				@if (item.isBoarded == true)
+				{<p class="label-warning">Boarded</p> }
+				else if (item.isBoarded == false)
+				{ <p class="label-warning">Not Boarded</p>}
+			</td>
+		</tr>
+	}
+
+</table>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!-- Add JavaScript or jQuery to handle the filtering and counting -->
+<script>
+	$(document).ready(function () {
+		updateCounts();
+
+		$('#status').on('change', function () {
+			var selectedStatus = $(this).val();
+			if (selectedStatus == 'all') {
+				$('.reservationRow').show(); // show all rows
+			} else {
+				$('.reservationRow').hide(); // hide all rows
+				$('.' + selectedStatus).show(); // show rows with the selected status
+			}
+
+			updateCounts(); // update the counts
+		});
+
+		function updateCounts() {
+			var boarded = $('.Boarded').length;
+			var notboarded = $('.NotBoarded').length;
+			$('#boarded').text(boarded);
+			$('#notboarded').text(notboarded);
+		}
+	});
+</script>

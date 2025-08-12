@@ -1,0 +1,92 @@
+﻿@model IEnumerable<BookingDotCom.Models.Flights.Flight>
+
+@{
+	ViewBag.Title = "UserDetails";
+}
+
+<style>
+
+	.note {
+		background-color: #f8f8f8;
+		border: 1px solid #ddd;
+		border-radius: 5px;
+		box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+		margin-bottom: 20px;
+		padding: 20px;
+		text-align: center;
+	}
+
+		.note p {
+			color: #999;
+			font-size: 18px;
+			margin: 0;
+			padding: 0;
+		}
+
+		.note hr {
+			border: none;
+			border-bottom: 1px solid #ddd;
+			margin: 20px 0;
+		}
+
+	.details label {
+		color: #333;
+		display: block;
+		font-size: 16px;
+		font-weight: bold;
+		margin-bottom: 10px;
+	}
+
+	.details input[type="text"],
+	.details input[type="email"] {
+		border: 1px solid #ddd;
+		border-radius: 5px;
+		box-sizing: border-box;
+		font-size: 16px;
+		margin-bottom: 20px;
+		padding: 10px;
+		width: 100%;
+	}
+
+		.details input[type="text"]:focus,
+		.details input[type="email"]:focus {
+			outline: none;
+			box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+		}
+
+	.details button[type="submit"] {
+		background-color: #007bff;
+		border: none;
+		border-radius: 5px;
+		color: #fff;
+		cursor: pointer;
+		font-size: 18px;
+		margin-top: 20px;
+		padding: 10px 20px;
+	}
+
+		.details button[type="submit"]:hover {
+			background-color: #0069d9;
+		}
+
+
+</style>
+
+
+
+<div class="note">
+	<center><h2>Customer Details</h2></center>
+	<br />
+	<p class="label-warning">Almost done, Please be patient. Please enter your details below.</p>
+	<hr />
+	<form class="details" action="@Url.Action("UserDetails","Airlines")" method="post">
+		<label>Name and Surname:</label>
+		<input type="text" id="fname" name="fname" required>
+
+		<label for="email">Email:</label>
+		<input type="email" id="email" name="email" required>
+		<hr />
+		<button type="submit">Continue to Pick Seats</button>
+	</form>
+</div>
+

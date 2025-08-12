@@ -1,0 +1,46 @@
+﻿@model IEnumerable<BookingDotCom.Models.Reservations.Booking>
+@{
+	ViewBag.Title = "CheckOut";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+
+	div {
+		font-size: 20px
+	}
+</style>
+
+@using (Html.BeginForm())
+{
+	@Html.AntiForgeryToken()
+	<div class="form-horizontal" style="margin: 5% auto auto auto; width: 70%; height:450px">
+		<h2 style="text-align:center">Check-out a guest</h2>
+		<hr />
+		@Html.ValidationSummary("", new { @class = "text-danger" })
+		<hr />
+		<b>Guest :</b>@TempData["name"] @TempData["surname"]
+		<br />
+		<br />
+		<b>Check-in day:</b>@TempData["CheckInDate"]
+		<br />
+		<br />
+		@if (@ViewBag.isExtended == false)
+		{
+			<b>Check-Out day(Not extended) :</b>@TempData["CheckOutDate"]
+		}
+		else
+		{
+			<b>Initial Check-Out day :</b>@TempData["CheckOutDate"]
+			<br />
+			<br />
+			<b>Extended to :</b>@TempData["extDate"]
+		}
+		<br />
+		<br />
+		<div style="margin-top:2%">
+			<input type="submit" value="Proceed" onclick="return confirm('Are you sure you want to check this guest out?');" class="btn btn-success" />
+		</div>
+	</div>
+}
+
+

@@ -1,0 +1,114 @@
+﻿@model IEnumerable<BookingDotCom.Models.Reservations.Booking>
+
+@{
+	ViewBag.Title = "CheckUserIn";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	TempData.Keep("RefNo");
+	TempData.Keep("BookingID");
+	TempData.Keep("name");
+	TempData.Keep("email");
+	TempData.Keep("type");
+	TempData.Keep("Price");
+	TempData.Keep("days");
+	TempData.Keep("totalcost");
+	TempData.Keep("check_InDate");
+	TempData.Keep("check_OutDate");
+	var Errormessage = TempData["CheckinError"] ?? string.Empty;
+}
+<script>
+    var msg = '@Errormessage';
+    if (msg)
+        alert(msg);
+</script>
+
+<style>
+
+
+	table {
+		border-collapse: collapse;
+		width: 100%;
+	}
+
+	th, td {
+		padding: 3%;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+		font-size: large
+	}
+
+	th {
+		background-color: #4CAF50;
+		color: #FFF;
+	}
+
+	.table-cont {
+		width: 100%;
+		margin: auto;
+		padding: 40px;
+		background-color: #FFF;
+		box-shadow: 0px 0px 10px #888888;
+	}
+
+
+</style>
+
+<div style="display: flex; height: 60px; align-content: center">
+	<a class="btn btn-success" style="float:left; height:40px; margin-top:15px" href="~/Bookings/QRCode"><i class="fa fa-backspace"></i>Go Back To Scan</a>
+	<h2 style="margin-left:15%; color:white">Reservation #@TempData["RefNo"] found by QR Code</h2>
+</div>
+<hr />
+<div class="table-cont">
+	<table class="table">
+		<tr>
+
+			<th>
+				@Html.DisplayNameFor(model => model.name)
+			</th>
+
+			<th>
+				@Html.DisplayNameFor(model => model.email)
+			</th>
+
+			<th>
+				@Html.DisplayNameFor(model => model.Price)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.totalcost)
+			</th>
+
+			<th>
+				@Html.DisplayNameFor(model => model.check_InDate)
+			</th>
+
+			<th>
+				@Html.DisplayNameFor(model => model.check_OutDate)
+			</th>
+
+		</tr>
+
+		<tr>
+			<td>
+				@TempData["name"]
+			</td>
+			<td>
+				@TempData["email"]
+			</td>
+
+			<td>
+				R @TempData["Price"] * @TempData["days"] Day(s)
+			</td>
+			<td>
+				R @TempData["totalcost"],00
+			</td>
+			<td>
+				@TempData["check_InDate"]
+			</td>
+			<td>
+				@TempData["check_InDate"]
+			</td>
+		</tr>
+
+	</table>
+	<a style="font-size:20px" class="btn btn-warning" href="@Url.Action("Checkin","Bookings",new { id = TempData["BookingID"] })" onclick="return confirm('Are you sure this guest has requested to check-in?');"><i class="fa fa-check-circle"></i> Check-in Request </a>
+
+</div>
